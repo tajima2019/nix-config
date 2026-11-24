@@ -44,43 +44,18 @@ return {
 				},
 			})
 
-			-- 自動有効化から外すサーバー名(nvim-lspconfigの非推奨エイリアス。
-			-- 新名と同じ cmd を持つため、入れておくと二重に有効化されてしまう)
-			local exclude = {
-				"pony_language_server", -- -> pony_lsp
-				"ruff_lsp", -- -> ruff
-				"systemd_ls", -- -> systemd_lsp
-				"vscoqtop", -- -> vsrocq
-				"volar", -- -> vue_ls
-			}
-
-			-- nvim-lspconfigに含まれるサーバーを候補にする
-			local function candidates()
-				local names = {}
-				for _, file in ipairs(vim.api.nvim_get_runtime_file("lsp/*.lua", true)) do
-					table.insert(names, vim.fn.fnamemodify(file, ":t:r"))
-				end
-				return names
-			end
-
-			-- 実行ファイルがPATHにあるサーバーだけ有効化する
-			local function installed_servers()
-				local enable = {}
-				for _, name in ipairs(candidates()) do
-					local cmd = vim.lsp.config[name].cmd
-					if
-						not vim.tbl_contains(exclude, name)
-						and type(cmd) == "table"
-						and type(cmd[1]) == "string"
-						and vim.fn.executable(cmd[1]) == 1
-					then
-						table.insert(enable, name)
-					end
-				end
-				return enable
-			end
-
-			vim.lsp.enable(installed_servers())
+			-- 使うサーバーを名前で指定して有効化する
+			vim.lsp.enable({
+				"ts_ls",
+				"tailwindcss",
+				"cssls",
+				"gopls",
+				"lua_ls",
+				"pyright",
+				"yamlls",
+				"nil_ls",
+				"matlab_ls",
+			})
 
 			-- キーバインド設定
 			vim.api.nvim_create_autocmd("LspAttach", {
