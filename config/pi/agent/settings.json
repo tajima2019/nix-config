@@ -1,14 +1,15 @@
 {
   "theme": "custom-night",
   "lastChangelogVersion": "1.5.2",
-  "defaultProvider": "ollama",
-  "defaultModel": "qwen3.8:27b",
+  "defaultProvider": "claude-bridge",
+  "defaultModel": "claude-bridge/claude-sonnet-5-5",
   "enabledModels": [
     "claude-bridge/claude-opus-5-5",
     "claude-bridge/claude-fable-5-2",
     "claude-bridge/claude-haiku-5-5",
     "claude-bridge/claude-sonnet-5-5",
-    "qwen3.8:27b"
+    "qwen3.8:27b",
+    "qwen4:latest"
   ],
   "packages": [
     "npm:@gotgenes/pi-permission-system@42.2.0",
