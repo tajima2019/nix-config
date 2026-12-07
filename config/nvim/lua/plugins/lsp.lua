@@ -44,6 +44,16 @@ return {
 				},
 			})
 
+			-- C/C++用の設定(システムのgcc/g++のヘッダを認識させる)
+			vim.lsp.config("clangd", {
+				cmd = {
+					"clangd",
+					"--background-index",
+					"--clang-tidy",
+					"--query-driver=/usr/bin/gcc,/usr/bin/g++,/usr/bin/cc,/usr/bin/c++,/nix/store/*/bin/*",
+				},
+			})
+
 			-- 使うサーバーを名前で指定して有効化する
 			vim.lsp.enable({
 				"ts_ls",
@@ -55,6 +65,7 @@ return {
 				"yamlls",
 				"nil_ls",
 				"matlab_ls",
+				"clangd",
 			})
 
 			-- キーバインド設定

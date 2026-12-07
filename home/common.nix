@@ -64,6 +64,7 @@ in
     yaml-language-server
     vscode-langservers-extracted
     nil
+    clang-tools # clangd / clang-format
 
     # フォーマッタ
     stylua

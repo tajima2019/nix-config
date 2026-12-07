@@ -8,7 +8,7 @@ return {
       {
         "<leader>cf",
         function()
-          require("confirm").format({ async = true, lsp_fallback = true })
+          require("conform").format({ async = true, lsp_format = "fallback" })
         end,
         desc = "Format buffer",
       },
@@ -26,10 +26,20 @@ return {
         typescriptreact = { "prettier" },
       },
       -- 保存時に自動整形
-      format_on_save = {
-        timeout_ms = 500,
-        lsp_fallback = true,
-      },
+      format_on_save = function(bufnr)
+        local ft = vim.bo[bufnr].filetype
+        if ft == "c" or ft == "cpp" then
+          -- .clang-format が無いプロジェクトでは整形しない
+          local found = vim.fs.find({ ".clang-format", "_clang-format" }, {
+            upward = true,
+            path = vim.fs.dirname(vim.api.nvim_buf_get_name(bufnr)),
+          })
+          if #found == 0 then
+            return
+          end
+        end
+        return { timeout_ms = 500, lsp_format = "fallback" }
+      end,
     },
   },
 }
